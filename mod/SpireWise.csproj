@@ -1,30 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>SpireWise</AssemblyName>
     <RootNamespace>Spirewise</RootNamespace>
-    <Version>0.5.0</Version>
+    <Version>0.9.0</Version>
     <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <NoWarn>$(NoWarn);MSB3270</NoWarn>
-    <!-- Folder holding sts2.dll, 0Harmony.dll and GodotSharp.dll from the game install
-         (Slay the Spire 2\data_sts2_windows_x86_64). Override: dotnet build -p:GameLibs=... -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);MSB3270;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8619;CS8620;CS8622;CS8625;CS0168;CS0219</NoWarn>
     <GameLibs Condition="'$(GameLibs)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</GameLibs>
   </PropertyGroup>
-
   <ItemGroup>
     <Reference Include="sts2"><HintPath>$(GameLibs)/sts2.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(GameLibs)/0Harmony.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="GodotSharp"><HintPath>$(GameLibs)/GodotSharp.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
-
-  <!-- Model data (gzipped JSON per branch/character) is embedded: the game's mod loader treats every
-       .json file under mods/ as a manifest, so loose data files would confuse it. -->
+  <!-- Model data is embedded (the game's mod loader treats every .json under mods/ as a manifest). -->
   <ItemGroup>
     <EmbeddedResource Include="data/**/*.json.gz" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
-
 </Project>
